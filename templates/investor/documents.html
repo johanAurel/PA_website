@@ -1,0 +1,32 @@
+{% extends "portal_base.html" %}
+{% block title %}Documents – {{ FIRM_NAME }}{% endblock %}
+{% block logout_url %}{% url 'investor_logout' %}{% endblock %}
+{% block sidebar_nav %}
+<a href="{% url 'investor_dashboard' %}" class="nav-link">Dashboard</a>
+<a href="{% url 'investor_portfolio' %}" class="nav-link">Portfolio</a>
+<a href="{% url 'investor_documents' %}" class="nav-link active">Documents</a>
+<a href="{% url 'investor_research' %}" class="nav-link">Research</a>
+<a href="{% url 'investor_profile' %}" class="nav-link">Profile</a>
+{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Documents</h1></div>
+<div class="card">
+  {% if docs %}
+  <table class="data-table">
+    <thead><tr><th>Document</th><th>Type</th><th>Date</th><th></th></tr></thead>
+    <tbody>
+      {% for doc in docs %}
+      <tr>
+        <td>{{ doc.title }}</td>
+        <td>{{ doc.doc_type }}</td>
+        <td>{{ doc.created_at|slice:":10" }}</td>
+        <td>{% if doc.url %}<a href="{{ doc.url }}" class="link-arrow">Download</a>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No documents available. Your relationship manager will upload documents here.</p>
+  {% endif %}
+</div>
+{% endblock %}

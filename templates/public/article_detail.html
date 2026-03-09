@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }} – {{ FIRM_NAME }}{% endblock %}
+{% block content %}
+<section class="page-hero slim">
+  <div class="container">
+    <p class="section-eyebrow"><a href="/research/">← Research</a></p>
+    <p class="article-category-hero">{{ article.category|title }}</p>
+    <h1>{{ article.title }}</h1>
+    <p class="article-meta-hero">{{ article.author }} &middot; {{ article.published_at|slice:":10" }}</p>
+  </div>
+</section>
+<section class="content-section">
+  <div class="container article-body">
+    {{ article.body|linebreaks }}
+  </div>
+</section>
+{% endblock %}

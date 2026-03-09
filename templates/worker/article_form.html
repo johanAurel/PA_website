@@ -1,0 +1,34 @@
+{% extends "portal_base.html" %}
+{% block title %}{{ action }} Article – {{ FIRM_NAME }}{% endblock %}
+{% block logout_url %}{% url 'worker_logout' %}{% endblock %}
+{% block sidebar_nav %}<a href="{% url 'worker_articles' %}" class="nav-link active">Articles</a>{% endblock %}
+{% block content %}
+<div class="page-header"><h1>{{ action }} Article</h1></div>
+{% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+<div class="card">
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-group"><label>Title *</label><input name="title" value="{{ article.title|default:'' }}" required></div>
+    <div class="form-grid">
+      <div class="form-group"><label>Category</label>
+        <select name="category">
+          <option value="market_insights" {% if article.category == 'market_insights' %}selected{% endif %}>Market Insights</option>
+          <option value="in_the_media" {% if article.category == 'in_the_media' %}selected{% endif %}>In the Media</option>
+          <option value="policy" {% if article.category == 'policy' %}selected{% endif %}>Policy</option>
+          <option value="general" {% if article.category == 'general' %}selected{% endif %}>General</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Status</label>
+        <select name="status">
+          <option value="draft" {% if article.status == 'draft' %}selected{% endif %}>Draft</option>
+          <option value="published" {% if article.status == 'published' %}selected{% endif %}>Published</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Tags</label><input name="tags" value="{{ article.tags|default:'' }}" placeholder="comma separated"></div>
+    </div>
+    <div class="form-group"><label>Body *</label><textarea name="body" rows="15" required>{{ article.body|default:'' }}</textarea></div>
+    <button type="submit" class="btn-primary">{{ action }}</button>
+    <a href="{% url 'worker_articles' %}" class="btn-outline ml-2">Cancel</a>
+  </form>
+</div>
+{% endblock %}

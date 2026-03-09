@@ -1,0 +1,44 @@
+{% extends "portal_base.html" %}
+{% block title %}Dashboard – {{ FIRM_NAME }} Team{% endblock %}
+{% block logout_url %}{% url 'worker_logout' %}{% endblock %}
+{% block header_user %}{{ worker.full_name }} · {{ worker.role|title }}{% endblock %}
+{% block sidebar_nav %}
+<a href="{% url 'worker_dashboard' %}" class="nav-link active">Dashboard</a>
+<a href="{% url 'worker_investors' %}" class="nav-link">Investors</a>
+<a href="{% url 'worker_aum' %}" class="nav-link">AUM Dashboard</a>
+<a href="{% url 'worker_pe' %}" class="nav-link">Private Equity</a>
+<a href="{% url 'worker_credit' %}" class="nav-link">Private Credit</a>
+<a href="{% url 'worker_articles' %}" class="nav-link">Research / Articles</a>
+<a href="{% url 'worker_calendar' %}" class="nav-link">Calendar</a>
+<a href="{% url 'worker_email_compose' %}" class="nav-link">Compose Email</a>
+{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Team Dashboard</h1>
+  <p class="page-sub">Good day, {{ worker.full_name }}.</p>
+</div>
+<div class="kpi-grid">
+  <div class="kpi-card"><p class="kpi-label">Total Investors</p><p class="kpi-val">{{ investor_count }}</p></div>
+  <div class="kpi-card"><p class="kpi-label">Total AUM</p><p class="kpi-val">${{ total_aum|floatformat:0 }}</p></div>
+</div>
+<div class="quick-links mt-4">
+  <a href="{% url 'worker_investor_add' %}" class="action-card">
+    <span>+</span><h3>Add Investor</h3>
+  </a>
+  <a href="{% url 'worker_article_new' %}" class="action-card">
+    <span>✎</span><h3>New Article</h3>
+  </a>
+  <a href="{% url 'worker_pe_add' %}" class="action-card">
+    <span>◼</span><h3>Add PE Company</h3>
+  </a>
+  <a href="{% url 'worker_calendar_add' %}" class="action-card">
+    <span>📅</span><h3>Add Event</h3>
+  </a>
+  <a href="{% url 'worker_email_compose' %}" class="action-card">
+    <span>✉</span><h3>Send Email</h3>
+  </a>
+  <a href="{% url 'worker_aum' %}" class="action-card">
+    <span>📊</span><h3>AUM Reports</h3>
+  </a>
+</div>
+{% endblock %}

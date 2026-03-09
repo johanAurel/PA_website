@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Research & Insights – {{ FIRM_NAME }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="section-eyebrow">Insights</p>
+    <h1>Research & Insights</h1>
+    <p class="page-hero-sub">Perspectives from our investment and research teams on markets, trends and opportunities.</p>
+  </div>
+</section>
+<section class="content-section">
+  <div class="container">
+    <div class="articles-grid">
+      {% for article in articles %}
+      <a href="/research/{{ article.article_id }}/" class="article-card">
+        <p class="article-category">{{ article.category|title }}</p>
+        <h3>{{ article.title }}</h3>
+        <p class="article-meta">{{ article.author }} &middot; {{ article.published_at|slice:":10" }}</p>
+        <p class="article-excerpt">{{ article.body|truncatewords:25 }}</p>
+        <span class="link-arrow">Read more →</span>
+      </a>
+      {% empty %}
+      <p class="empty-state">No articles published yet. Check back soon.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

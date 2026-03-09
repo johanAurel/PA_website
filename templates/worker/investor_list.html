@@ -1,0 +1,46 @@
+{% extends "portal_base.html" %}
+{% block title %}Investors – {{ FIRM_NAME }}{% endblock %}
+{% block logout_url %}{% url 'worker_logout' %}{% endblock %}
+{% block sidebar_nav %}
+<a href="{% url 'worker_dashboard' %}" class="nav-link">Dashboard</a>
+<a href="{% url 'worker_investors' %}" class="nav-link active">Investors</a>
+<a href="{% url 'worker_aum' %}" class="nav-link">AUM</a>
+<a href="{% url 'worker_pe' %}" class="nav-link">Private Equity</a>
+<a href="{% url 'worker_credit' %}" class="nav-link">Credit</a>
+<a href="{% url 'worker_articles' %}" class="nav-link">Articles</a>
+<a href="{% url 'worker_calendar' %}" class="nav-link">Calendar</a>
+<a href="{% url 'worker_email_compose' %}" class="nav-link">Email</a>
+{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Investors</h1>
+  <a href="{% url 'worker_investor_add' %}" class="btn-primary">+ Add Investor</a>
+</div>
+<form method="get" class="search-bar">
+  <input name="q" value="{{ q }}" placeholder="Search by name or email..." class="search-input">
+  <button type="submit" class="btn-outline">Search</button>
+</form>
+<div class="card mt-2">
+  <table class="data-table">
+    <thead><tr><th>Name</th><th>Email</th><th>AUM</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for inv in investors %}
+      <tr>
+        <td>{{ inv.full_name }}</td>
+        <td>{{ inv.email }}</td>
+        <td>${{ inv.aum|default:"0" }}</td>
+        <td><span class="badge badge-{{ inv.status }}">{{ inv.status|title }}</span></td>
+        <td>{{ inv.joined_date|slice:":10" }}</td>
+        <td>
+          <a href="{% url 'worker_investor_detail' inv.investor_id %}" class="btn-xs">View</a>
+          <a href="{% url 'worker_investor_edit' inv.investor_id %}" class="btn-xs">Edit</a>
+          <a href="{% url 'worker_investor_portfolio' inv.investor_id %}" class="btn-xs">Portfolio</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6" class="empty">No investors found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Sign In – {{ FIRM_NAME }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container center">
+    <h1>Access Your Portal</h1>
+    <p class="page-hero-sub">Select your portal to sign in. If you don't have an account, please contact your relationship manager.</p>
+    <div class="portal-select">
+      <a href="http://investor.yourdomain.com/login/" class="portal-card">
+        <div class="portal-icon">👤</div>
+        <h3>Investor Portal</h3>
+        <p>View your portfolio, documents and investment performance.</p>
+        <span class="btn-primary">Access Investor Portal</span>
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

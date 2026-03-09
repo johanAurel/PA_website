@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>Verify – {{ FIRM_NAME }}</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/portal.css' %}">
+</head>
+<body class="auth-body">
+<div class="auth-layout">
+  <div class="auth-brand"><span class="auth-logo">{{ FIRM_NAME }}</span><p class="auth-tagline">Two-Factor Authentication</p></div>
+  <div class="auth-card">
+    <h1>Check Your Email</h1>
+    <p class="auth-sub">A 10-character code has been sent to your registered email. Valid for 5 minutes only.</p>
+    {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-group"><label>Authentication Code</label><input type="text" name="code" maxlength="10" required autofocus class="code-input"></div>
+      <button type="submit" class="btn-primary full-width">Verify</button>
+    </form>
+    <p class="auth-note"><a href="{% url 'worker_login' %}">← Request new code</a></p>
+  </div>
+</div>
+</body>
+</html>

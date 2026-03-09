@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}
+{% if page == "privacy" %}Privacy Policy{% elif page == "terms" %}Terms of Use{% elif page == "notices" %}Notices{% else %}Disclosures{% endif %} – {{ FIRM_NAME }}
+{% endblock %}
+{% block content %}
+<section class="page-hero slim"><div class="container">
+  {% if page == "privacy" %}<h1>Privacy Policy</h1>
+  {% elif page == "terms" %}<h1>Terms of Use</h1>
+  {% elif page == "notices" %}<h1>Notices</h1>
+  {% else %}<h1>Disclosures</h1>{% endif %}
+  <p class="article-meta-hero">Last updated: January 2025</p>
+</div></section>
+<section class="content-section"><div class="container legal-body">
+{% if page == "privacy" %}
+<h2>1. Information We Collect</h2>
+<p>{{ FIRM_NAME }} ("the Firm", "we", "us") collects information you provide directly to us, including when you fill out forms on our website, contact us, or enter into an investor relationship with us.</p>
+<h2>2. Use of Information</h2>
+<p>We use information to provide, maintain and improve our services, process investment transactions, communicate with you, and comply with legal obligations.</p>
+<h2>3. Information Sharing</h2>
+<p>We do not sell your personal information. We may share information with service providers, legal and regulatory authorities, and as required by law.</p>
+<h2>4. Data Security</h2>
+<p>We implement appropriate technical and organizational security measures to protect your information against unauthorized access, loss, or misuse.</p>
+<h2>5. Contact</h2>
+<p>For privacy inquiries: <a href="mailto:{{ FIRM_EMAIL }}">{{ FIRM_EMAIL }}</a></p>
+{% elif page == "terms" %}
+<h2>1. Acceptance of Terms</h2>
+<p>By accessing this website, you agree to be bound by these Terms of Use and all applicable laws and regulations.</p>
+<h2>2. Use of Website</h2>
+<p>This website is for informational purposes only. Nothing on this website constitutes investment advice or a solicitation to invest.</p>
+<h2>3. Intellectual Property</h2>
+<p>All content on this website is the property of {{ FIRM_NAME }} and protected by applicable intellectual property laws.</p>
+<h2>4. Limitation of Liability</h2>
+<p>{{ FIRM_NAME }} shall not be liable for any indirect, incidental, special or consequential damages arising from your use of this website.</p>
+{% elif page == "notices" %}
+<h2>Important Notices</h2>
+<p>The information on this website is directed at institutional investors and qualified purchasers. It is not intended for retail investors or the general public.</p>
+<p>Past performance is not indicative of future results. All investments involve risk, including the loss of principal.</p>
+<h2>Regulatory Notices</h2>
+<p>{{ FIRM_NAME }} is registered as an investment adviser with the Securities and Exchange Commission. Registration does not imply endorsement or a particular level of skill.</p>
+{% else %}
+<h2>Important Disclosures</h2>
+<p>This website is for informational purposes only and does not constitute an offer to sell or a solicitation to buy any security or investment product.</p>
+<h2>Risk Disclosures</h2>
+<p>Alternative investments involve a high degree of risk, are speculative, and may result in the loss of all invested capital. Past performance does not guarantee future results.</p>
+<h2>Forward-Looking Statements</h2>
+<p>Certain information contained herein constitutes "forward-looking statements." Actual results may differ materially from those reflected in these statements.</p>
+{% endif %}
+</div></section>
+{% endblock %}

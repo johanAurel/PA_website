@@ -1,0 +1,30 @@
+{% extends "portal_base.html" %}
+{% block title %}{{ action }} Company – {{ FIRM_NAME }}{% endblock %}
+{% block logout_url %}{% url 'worker_logout' %}{% endblock %}
+{% block sidebar_nav %}<a href="{% url 'worker_pe' %}" class="nav-link active">Private Equity</a>{% endblock %}
+{% block content %}
+<div class="page-header"><h1>{{ action }} PE Company</h1></div>
+{% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+<div class="card" style="max-width:700px;">
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-grid">
+      <div class="form-group"><label>Company Name *</label><input name="name" value="{{ company.name|default:'' }}" required></div>
+      <div class="form-group"><label>Sector</label><input name="sector" value="{{ company.sector|default:'' }}"></div>
+      <div class="form-group"><label>Status</label>
+        <select name="status">
+          {% for s in statuses %}<option value="{{ s }}" {% if company.status == s %}selected{% endif %}>{{ s|title|replace:"_":" " }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="form-group"><label>Revenue (USD)</label><input type="number" name="revenue" value="{{ company.revenue|default:'0' }}"></div>
+      <div class="form-group"><label>EBITDA (USD)</label><input type="number" name="ebitda" value="{{ company.ebitda|default:'0' }}"></div>
+      <div class="form-group"><label>Enterprise Value (USD)</label><input type="number" name="enterprise_value" value="{{ company.enterprise_value|default:'0' }}"></div>
+      <div class="form-group"><label>Equity Stake (%)</label><input type="number" step="0.1" name="equity_stake" value="{{ company.equity_stake|default:'0' }}"></div>
+      <div class="form-group full"><label>Due Diligence Notes</label><textarea name="due_diligence" rows="4">{{ company.due_diligence|default:'' }}</textarea></div>
+      <div class="form-group full"><label>Additional Notes</label><textarea name="notes" rows="3">{{ company.notes|default:'' }}</textarea></div>
+    </div>
+    <button type="submit" class="btn-primary">{{ action }}</button>
+    <a href="{% url 'worker_pe' %}" class="btn-outline ml-2">Cancel</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "portal_base.html" %}
+{% block title %}Portfolio – {{ investor.full_name }}{% endblock %}
+{% block logout_url %}{% url 'worker_logout' %}{% endblock %}
+{% block sidebar_nav %}<a href="{% url 'worker_investors' %}" class="nav-link active">Investors</a>{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Portfolio – {{ investor.full_name }}</h1><a href="{% url 'worker_investor_detail' investor.investor_id %}" class="btn-outline">← Back</a></div>
+{% if success %}<div class="alert alert-success">{{ success }}</div>{% endif %}
+{% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+<div class="card">
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-grid">
+      <div class="form-group"><label>Total AUM (USD)</label><input type="number" name="total_aum" value="{{ portfolio.total_aum|default:'0' }}"></div>
+      <div class="form-group"><label>Net P&L (USD)</label><input type="number" name="pnl_net" value="{{ portfolio.pnl_net|default:'0' }}"></div>
+      <div class="form-group full"><label>Cumulative P&L (USD)</label><input type="number" name="pnl_cumulative" value="{{ portfolio.pnl_cumulative|default:'0' }}"></div>
+    </div>
+    <h3>Positions</h3>
+    <div id="positions">
+      {% for pos in portfolio.positions %}
+      <div class="position-row">
+        <input placeholder="Asset" name="pos_asset" value="{{ pos.asset }}">
+        <input placeholder="Currency" name="pos_currency" value="{{ pos.currency }}">
+        <input placeholder="Amount" name="pos_amount" value="{{ pos.amount }}">
+        <input placeholder="Value USD" name="pos_value" value="{{ pos.value }}">
+        <button type="button" class="btn-danger btn-xs remove-pos">✕</button>
+      </div>
+      {% endfor %}
+    </div>
+    <button type="button" class="btn-outline mt-2" id="addPos">+ Add Position</button>
+    <input type="hidden" name="positions_json" id="positionsJson">
+    <div class="mt-3"><button type="submit" class="btn-primary">Save Portfolio</button></div>
+  </form>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.getElementById('addPos').addEventListener('click', () => {
+  const row = document.createElement('div');
+  row.className = 'position-row';
+  row.innerHTML = `<input placeholder="Asset" name="pos_asset"><input placeholder="Currency" name="pos_currency"><input placeholder="Amount" name="pos_amount"><input placeholder="Value USD" name="pos_value"><button type="button" class="btn-danger btn-xs remove-pos">✕</button>`;
+  document.getElementById('positions').appendChild(row);
+});
+document.getElementById('positions').addEventListener('click', e => {
+  if (e.target.classList.contains('remove-pos')) e.target.closest('.position-row').remove();
+});
+document.querySelector('form').addEventListener('submit', () => {
+  const rows = document.querySelectorAll('.position-row');
+  const positions = Array.from(rows).map(r => {
+    const inputs = r.querySelectorAll('input');
+    return {asset:inputs[0].value,currency:inputs[1].value,amount:inputs[2].value,value:inputs[3].value};
+  }).filter(p => p.asset);
+  document.getElementById('positionsJson').value = JSON.stringify(positions);
+});
+</script>
+{% endblock %}

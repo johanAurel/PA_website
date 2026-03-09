@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% block title %}Private Credit – {{ FIRM_NAME }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="section-eyebrow">What We Do</p>
+    <h1>Private Credit</h1>
+    <p class="page-hero-sub">Direct lending solutions for businesses and individuals — from senior secured to special situations financing.</p>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <h2>Our Approach</h2>
+        <p>{{ FIRM_NAME }} provides bespoke credit solutions across the capital structure. We operate as a direct lender, offering flexible terms that banks cannot match — from senior secured revolvers to subordinated debt and unitranche structures.</p>
+        <p>Our underwriting combines quantitative risk grading with deep sector expertise, enabling us to price risk accurately and structure transactions that work for borrowers and investors alike.</p>
+        <h3>Corporate Lending</h3>
+        <p>Middle-market businesses with EBITDA of $5M–$150M. First and second lien, mezzanine, and unitranche facilities from $10M to $500M.</p>
+        <h3>Individual / HNW Lending</h3>
+        <p>Secured and unsecured facilities for high-net-worth individuals. Asset-backed, bespoke terms, rapid decision-making.</p>
+      </div>
+      <div class="sidebar-info">
+        <div class="info-box">
+          <h4>Key Terms</h4>
+          <ul>
+            <li>Facility size: $500K – $500M</li>
+            <li>Tenor: 1 – 7 years</li>
+            <li>Rate: Fixed or floating (SOFR+)</li>
+            <li>Security: Secured or unsecured</li>
+            <li>Decision: 5–15 business days</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="form-section" id="apply">
+  <div class="container">
+    <h2>Apply for Financing</h2>
+    <p>Complete the relevant form below. A dedicated credit officer will contact you within 2 business days to discuss your requirements.</p>
+
+    <div class="tab-group">
+      <button class="tab-btn active" data-tab="business">Corporate / Business</button>
+      <button class="tab-btn" data-tab="individual">Individual / HNW</button>
+    </div>
+
+    <!-- Business Form -->
+    <form class="credit-form" id="businessForm" data-app-type="business">
+      {% csrf_token %}
+      <div class="form-grid">
+        <div class="form-group"><label>Company Name *</label><input name="company_name" required></div>
+        <div class="form-group"><label>Industry / Sector *</label><input name="sector" required></div>
+        <div class="form-group"><label>Annual Revenue (USD) *</label><input name="revenue" type="number" required></div>
+        <div class="form-group"><label>EBITDA (USD) *</label><input name="ebitda" type="number" required></div>
+        <div class="form-group"><label>Leverage Ratio (Total Debt / EBITDA) *</label><input name="leverage_ratio" type="number" step="0.1" required></div>
+        <div class="form-group"><label>EBITDA Growth YoY (%)</label><input name="ebitda_growth" type="number" step="0.1"></div>
+        <div class="form-group"><label>Collateral Type *</label>
+          <select name="collateral_type" required>
+            <option value="">Select...</option>
+            <option value="first_lien">First Lien</option>
+            <option value="second_lien">Second Lien</option>
+            <option value="unsecured">Unsecured</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Sponsor Quality (1=Weak, 5=Top Tier) *</label>
+          <select name="sponsor_quality" required>
+            <option value="">Select...</option>
+            <option value="1">1 – No sponsor / weak</option>
+            <option value="2">2 – Limited track record</option>
+            <option value="3">3 – Mid-market sponsor</option>
+            <option value="4">4 – Established sponsor</option>
+            <option value="5">5 – Top-tier sponsor</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Loan Amount Requested (USD) *</label><input name="loan_amount" type="number" required></div>
+        <div class="form-group"><label>Loan Purpose *</label><input name="loan_purpose" required></div>
+        <div class="form-group"><label>Contact Name *</label><input name="contact_name" required></div>
+        <div class="form-group"><label>Contact Email *</label><input name="contact_email" type="email" required></div>
+        <div class="form-group"><label>Contact Phone *</label><input name="contact_phone" required></div>
+        <div class="form-group"><label>Preferred Call Time</label><input name="preferred_call_time" placeholder="e.g. Tue 2–4pm EST"></div>
+        <div class="form-group full"><label>Additional Notes</label><textarea name="notes" rows="3"></textarea></div>
+      </div>
+      <button type="submit" class="btn-primary">Submit Application</button>
+    </form>
+
+    <!-- Individual Form -->
+    <form class="credit-form hidden" id="individualForm" data-app-type="individual">
+      {% csrf_token %}
+      <div class="form-grid">
+        <div class="form-group"><label>Full Name *</label><input name="full_name" required></div>
+        <div class="form-group"><label>Email *</label><input name="contact_email" type="email" required></div>
+        <div class="form-group"><label>Phone *</label><input name="contact_phone" required></div>
+        <div class="form-group"><label>Annual Income (USD) *</label><input name="annual_income" type="number" required></div>
+        <div class="form-group"><label>Credit Score (approx.) *</label><input name="credit_score" type="number" min="300" max="850" required></div>
+        <div class="form-group"><label>Debt-to-Income Ratio *</label><input name="dti_ratio" type="number" step="0.01" max="1" placeholder="e.g. 0.35 for 35%" required></div>
+        <div class="form-group"><label>Collateral Type *</label>
+          <select name="collateral_type" required>
+            <option value="">Select...</option>
+            <option value="secured">Secured (assets / property)</option>
+            <option value="unsecured">Unsecured</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Loan Amount (USD) *</label><input name="loan_amount" type="number" required></div>
+        <div class="form-group"><label>Loan Purpose *</label><input name="loan_purpose" required></div>
+        <div class="form-group"><label>Preferred Call Time</label><input name="preferred_call_time" placeholder="e.g. Mon 10am–12pm EST"></div>
+        <div class="form-group full"><label>Additional Notes</label><textarea name="notes" rows="3"></textarea></div>
+      </div>
+      <button type="submit" class="btn-primary">Submit Application</button>
+    </form>
+
+    <div id="creditResult" class="result-box hidden"></div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script>
+// Tab switching
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('businessForm').classList.toggle('hidden', btn.dataset.tab !== 'business');
+    document.getElementById('individualForm').classList.toggle('hidden', btn.dataset.tab !== 'individual');
+  });
+});
+
+// Form submission
+document.querySelectorAll('.credit-form').forEach(form => {
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type=submit]');
+    btn.textContent = 'Submitting…'; btn.disabled = true;
+    const fd = new FormData(form);
+    const data = { app_type: form.dataset.appType };
+    fd.forEach((v, k) => { if (k !== 'csrfmiddlewaretoken') data[k] = v; });
+    try {
+      const resp = await fetch('/api/credit-apply/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': fd.get('csrfmiddlewaretoken'),
+        },
+        body: JSON.stringify(data),
+      });
+      const json = await resp.json();
+      const box = document.getElementById('creditResult');
+      box.classList.remove('hidden');
+      if (json.ok) {
+        box.className = 'result-box success';
+        box.innerHTML = `<h3>Application Received</h3>
+          <p><strong>Internal Risk Grade: ${json.grade}</strong> – ${json.description}</p>
+          <p>PD Range: ${json.pd_range} | ${json.notes}</p>
+          <p>${json.message}</p>`;
+        form.reset();
+      } else {
+        box.className = 'result-box error';
+        box.innerHTML = `<p>Error: ${json.error}</p>`;
+      }
+    } catch(err) {
+      document.getElementById('creditResult').innerHTML = '<p>Submission failed. Please try again.</p>';
+    }
+    btn.textContent = 'Submit Application'; btn.disabled = false;
+  });
+});
+</script>
+{% endblock %}

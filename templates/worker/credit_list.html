@@ -1,0 +1,34 @@
+{% extends "portal_base.html" %}
+{% block title %}Private Credit Applications – {{ FIRM_NAME }}{% endblock %}
+{% block logout_url %}{% url 'worker_logout' %}{% endblock %}
+{% block sidebar_nav %}
+<a href="{% url 'worker_dashboard' %}" class="nav-link">Dashboard</a>
+<a href="{% url 'worker_investors' %}" class="nav-link">Investors</a>
+<a href="{% url 'worker_pe' %}" class="nav-link">Private Equity</a>
+<a href="{% url 'worker_credit' %}" class="nav-link active">Credit</a>
+<a href="{% url 'worker_articles' %}" class="nav-link">Articles</a>
+<a href="{% url 'worker_calendar' %}" class="nav-link">Calendar</a>
+{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Credit Applications</h1></div>
+<div class="card">
+  <table class="data-table">
+    <thead><tr><th>ID</th><th>Type</th><th>Name/Company</th><th>Loan Amount</th><th>Grade</th><th>Risk</th><th>Status</th><th>Date</th><th></th></tr></thead>
+    <tbody>
+      {% for app in applications %}
+      <tr>
+        <td class="mono">{{ app.application_id|slice:":8" }}…</td>
+        <td>{{ app.app_type|title }}</td>
+        <td>{{ app.company_name|default:app.full_name|default:"—" }}</td>
+        <td>${{ app.loan_amount|default:"—" }}</td>
+        <td><span class="badge badge-grade-{{ app.risk_grade }}">{{ app.risk_grade }}</span></td>
+        <td>{{ app.risk_desc }}</td>
+        <td><span class="badge badge-{{ app.status }}">{{ app.status|title|replace:"_":" " }}</span></td>
+        <td>{{ app.submitted_at|slice:":10" }}</td>
+        <td><a href="{% url 'worker_credit_detail' app.application_id %}" class="btn-xs">View</a></td>
+      </tr>
+      {% empty %}<tr><td colspan="9" class="empty">No applications yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

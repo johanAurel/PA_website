@@ -1,0 +1,25 @@
+{% extends "portal_base.html" %}
+{% block title %}Research – {{ FIRM_NAME }}{% endblock %}
+{% block logout_url %}{% url 'investor_logout' %}{% endblock %}
+{% block sidebar_nav %}
+<a href="{% url 'investor_dashboard' %}" class="nav-link">Dashboard</a>
+<a href="{% url 'investor_portfolio' %}" class="nav-link">Portfolio</a>
+<a href="{% url 'investor_documents' %}" class="nav-link">Documents</a>
+<a href="{% url 'investor_research' %}" class="nav-link active">Research</a>
+<a href="{% url 'investor_profile' %}" class="nav-link">Profile</a>
+{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Research & Insights</h1></div>
+<div class="articles-list">
+  {% for article in articles %}
+  <div class="card article-row">
+    <p class="article-category">{{ article.category|title }}</p>
+    <h3>{{ article.title }}</h3>
+    <p class="article-meta">{{ article.author }} &middot; {{ article.published_at|slice:":10" }}</p>
+    <p>{{ article.body|truncatewords:40 }}</p>
+  </div>
+  {% empty %}
+  <div class="card"><p class="empty">No articles published yet.</p></div>
+  {% endfor %}
+</div>
+{% endblock %}

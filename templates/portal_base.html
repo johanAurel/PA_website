@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Portal – {{ FIRM_NAME }}{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/portal.css' %}">
+{% block extra_head %}{% endblock %}
+</head>
+<body class="portal-body">
+<div class="portal-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">{{ FIRM_NAME }}</div>
+    <nav class="sidebar-nav">
+      {% block sidebar_nav %}{% endblock %}
+    </nav>
+    <div class="sidebar-footer">
+      <a href="{% block logout_url %}{% endblock %}" class="sidebar-logout">Sign Out</a>
+    </div>
+  </aside>
+  <div class="portal-main">
+    <header class="portal-header">
+      <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+      <div class="portal-header-right">
+        <span class="portal-user">{% block header_user %}{% endblock %}</span>
+      </div>
+    </header>
+    <div class="portal-content">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</div>
+<script src="{% static 'js/portal.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

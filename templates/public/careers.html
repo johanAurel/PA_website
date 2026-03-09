@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Careers – {{ FIRM_NAME }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="section-eyebrow">Join Us</p>
+    <h1>Careers</h1>
+    <p class="page-hero-sub">We seek exceptional talent who combine intellectual rigor with relentless drive.</p>
+  </div>
+</section>
+<section class="content-section">
+  <div class="container">
+    <h2>Why {{ FIRM_NAME }}</h2>
+    <div class="three-col">
+      <div class="pillar"><h3>Meaningful Work</h3><p>Every team member makes a direct impact on investment outcomes and the firm's trajectory.</p></div>
+      <div class="pillar"><h3>Exceptional Colleagues</h3><p>Work alongside some of the most talented investors, operators, and technologists in the industry.</p></div>
+      <div class="pillar"><h3>Growth</h3><p>Continuous development through mentorship, challenging assignments, and world-class resources.</p></div>
+    </div>
+    <h2>Open Roles</h2>
+    <p>We are always interested in hearing from exceptional candidates across investment, operations and technology. Please send your resume to <a href="mailto:{{ FIRM_EMAIL }}">{{ FIRM_EMAIL }}</a>.</p>
+    <div class="job-list">
+      <div class="job-item"><div><h4>Investment Analyst – Private Credit</h4><p>New York, NY | Full-time</p></div><a href="mailto:{{ FIRM_EMAIL }}?subject=Application: Investment Analyst" class="btn-outline btn-sm">Apply</a></div>
+      <div class="job-item"><div><h4>Associate – Private Equity</h4><p>New York, NY | Full-time</p></div><a href="mailto:{{ FIRM_EMAIL }}?subject=Application: PE Associate" class="btn-outline btn-sm">Apply</a></div>
+      <div class="job-item"><div><h4>Portfolio Analyst – Real Estate</h4><p>London, UK | Full-time</p></div><a href="mailto:{{ FIRM_EMAIL }}?subject=Application: RE Analyst" class="btn-outline btn-sm">Apply</a></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

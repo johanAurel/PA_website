@@ -1,0 +1,20 @@
+{% extends "portal_base.html" %}
+{% block title %}Credit Application – {{ FIRM_NAME }}{% endblock %}
+{% block logout_url %}{% url 'worker_logout' %}{% endblock %}
+{% block sidebar_nav %}<a href="{% url 'worker_credit' %}" class="nav-link active">Credit</a>{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Credit Application</h1><a href="{% url 'worker_credit' %}" class="btn-outline">← Back</a></div>
+<div class="card">
+  <div class="risk-banner grade-{{ application.risk_grade }}">
+    <h2>Risk Grade {{ application.risk_grade }} – {{ application.risk_desc }}</h2>
+    <p>{{ application.risk_notes }}</p>
+  </div>
+  <div class="detail-grid mt-3">
+    {% for key, val in application.items %}
+    {% if key not in "application_id,risk_grade,risk_desc,risk_notes" %}
+    <div><span>{{ key|replace:"_":" "|title }}</span><strong>{{ val }}</strong></div>
+    {% endif %}
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

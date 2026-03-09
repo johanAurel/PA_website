@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Private Equity – {{ FIRM_NAME }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="section-eyebrow">What We Do</p><h1>Private Equity</h1><p class="page-hero-sub">Control and minority investments in exceptional middle-market businesses.</p></div></section>
+<section class="content-section"><div class="container">
+  <div class="two-col">
+    <div>
+      <h2>Our Approach</h2>
+      <p>{{ FIRM_NAME }} targets middle-market companies with EBITDA of £5M–£100M across sectors where we have genuine expertise: business services, healthcare, technology-enabled services and industrials.</p>
+      <p style="margin-top:1rem;">We take both control and significant minority positions, partnering closely with management teams to accelerate growth, improve operations and execute strategic acquisitions.</p>
+      <h3 style="margin-top:2rem;font-family:var(--font-display);">Investment Criteria</h3>
+      <ul style="list-style:none;margin-top:1rem;display:flex;flex-direction:column;gap:.5rem;">
+        <li style="padding:.5rem .75rem;border-left:3px solid var(--gold);font-size:.9rem;">EBITDA: £5M – £100M</li>
+        <li style="padding:.5rem .75rem;border-left:3px solid var(--gold);font-size:.9rem;">Enterprise Value: £20M – £500M</li>
+        <li style="padding:.5rem .75rem;border-left:3px solid var(--gold);font-size:.9rem;">Geography: UK, Western Europe</li>
+        <li style="padding:.5rem .75rem;border-left:3px solid var(--gold);font-size:.9rem;">Hold Period: 3–7 years</li>
+        <li style="padding:.5rem .75rem;border-left:3px solid var(--gold);font-size:.9rem;">Equity Ticket: £10M – £150M</li>
+      </ul>
+    </div>
+    <div class="sidebar-info">
+      <div class="info-box">
+        <h4>Sectors of Focus</h4>
+        <ul>
+          <li>Business Services</li>
+          <li>Healthcare & Life Sciences</li>
+          <li>Technology-Enabled Services</li>
+          <li>Industrials & Manufacturing</li>
+          <li>Consumer & Retail</li>
+          <li>Financial Services</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+<section class="contact-band"><div class="container"><h2>Explore a Partnership</h2><p>If you are a business owner, management team or intermediary, we welcome introductions.</p><a href="/contact/" class="btn-primary">Contact Us</a></div></section>
+{% endblock %}

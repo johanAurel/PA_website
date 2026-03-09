@@ -1,0 +1,29 @@
+{% extends "portal_base.html" %}
+{% block title %}{{ company.name }} – {{ FIRM_NAME }}{% endblock %}
+{% block logout_url %}{% url 'worker_logout' %}{% endblock %}
+{% block sidebar_nav %}<a href="{% url 'worker_pe' %}" class="nav-link active">Private Equity</a>{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>{{ company.name }}</h1>
+  <div>
+    <a href="{% url 'worker_pe_edit' company.company_id %}" class="btn-outline">Edit</a>
+    <a href="{% url 'worker_pe_delete' company.company_id %}" class="btn-danger ml-2">Delete</a>
+  </div>
+</div>
+<div class="kpi-grid">
+  <div class="kpi-card"><p class="kpi-label">Revenue</p><p class="kpi-val">${{ company.revenue }}</p></div>
+  <div class="kpi-card"><p class="kpi-label">EBITDA</p><p class="kpi-val">${{ company.ebitda }}</p></div>
+  <div class="kpi-card"><p class="kpi-label">EV</p><p class="kpi-val">${{ company.enterprise_value }}</p></div>
+  <div class="kpi-card"><p class="kpi-label">Stake</p><p class="kpi-val">{{ company.equity_stake }}%</p></div>
+</div>
+<div class="card mt-3">
+  <div class="detail-grid">
+    <div><span>Status</span><strong>{{ company.status|title|replace:"_":" " }}</strong></div>
+    <div><span>Sector</span><strong>{{ company.sector }}</strong></div>
+    <div><span>Analyst</span><strong>{{ company.analyst }}</strong></div>
+    <div><span>Last Updated</span><strong>{{ company.updated_at|slice:":10" }} by {{ company.updated_by }}</strong></div>
+  </div>
+  {% if company.due_diligence %}<h3 class="mt-3">Due Diligence</h3><p>{{ company.due_diligence|linebreaks }}</p>{% endif %}
+  {% if company.notes %}<h3>Notes</h3><p>{{ company.notes|linebreaks }}</p>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Leadership – {{ FIRM_NAME }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="section-eyebrow">Who We Are</p><h1>Leadership</h1><p class="page-hero-sub">Experienced investors and operators committed to delivering exceptional outcomes.</p></div></section>
+<section class="content-section"><div class="container">
+  <div class="three-col">
+    <div class="pillar">
+      <h3>Chief Executive Officer</h3>
+      <p style="color:var(--gold);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem;">Leadership</p>
+      <p>Oversees firm strategy, investor relations and overall capital allocation across all four verticals.</p>
+    </div>
+    <div class="pillar">
+      <h3>Chief Investment Officer</h3>
+      <p style="color:var(--gold);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem;">Investments</p>
+      <p>Leads the investment committee across private equity, credit and real estate strategies.</p>
+    </div>
+    <div class="pillar">
+      <h3>Chief Risk Officer</h3>
+      <p style="color:var(--gold);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem;">Risk & Compliance</p>
+      <p>Manages firm-wide risk frameworks, regulatory compliance and portfolio stress testing.</p>
+    </div>
+    <div class="pillar">
+      <h3>Head of Private Credit</h3>
+      <p style="color:var(--gold);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem;">Private Credit</p>
+      <p>Leads origination, underwriting and portfolio management for the direct lending and special situations strategies.</p>
+    </div>
+    <div class="pillar">
+      <h3>Head of Private Equity</h3>
+      <p style="color:var(--gold);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem;">Private Equity</p>
+      <p>Drives deal sourcing, due diligence and portfolio company value creation across control and minority investments.</p>
+    </div>
+    <div class="pillar">
+      <h3>Head of Real Estate</h3>
+      <p style="color:var(--gold);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem;">Real Estate</p>
+      <p>Oversees acquisitions, asset management and dispositions across the real estate portfolio.</p>
+    </div>
+  </div>
+  <p style="margin-top:3rem;font-size:.85rem;">For leadership enquiries, please contact <a href="mailto:{{ FIRM_EMAIL }}" style="color:var(--gold);">{{ FIRM_EMAIL }}</a>.</p>
+</div></section>
+{% endblock %}

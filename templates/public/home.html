@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}{{ FIRM_NAME }} – {{ FIRM_TAGLINE }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Alternative Investments</p>
+    <h1 class="hero-title">Capital at the<br><em>Frontier</em> of Markets</h1>
+    <p class="hero-sub">We deploy disciplined capital across private equity, private credit, real estate and fixed income — partnering with exceptional management teams to create enduring value.</p>
+    <div class="hero-cta">
+      <a href="/what-we-do/" class="btn-primary">Our Strategies</a>
+      <a href="/contact/" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-stat-bar">
+    <div class="stat-item"><span class="stat-num">$12B+</span><span class="stat-label">Assets Under Management</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat-item"><span class="stat-num">18+</span><span class="stat-label">Years of Performance</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat-item"><span class="stat-num">4</span><span class="stat-label">Core Strategies</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat-item"><span class="stat-num">Global</span><span class="stat-label">Investor Base</span></div>
+  </div>
+</section>
+
+<section class="section-intro">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="intro-text">
+        <p class="section-eyebrow">Who We Are</p>
+        <h2>A Force for Transformation</h2>
+        <p>We are a next-generation alternative investment manager, operating with extraordinary precision at institutional scale. Our team of investors, analysts and technologists pursue superior risk-adjusted returns across market cycles.</p>
+        <a href="/who-we-are/" class="link-arrow">Learn More →</a>
+      </div>
+      <div class="intro-cards">
+        <div class="value-card"><div class="value-num">01</div><h3>Rigor</h3><p>Every decision is grounded in data-driven research and disciplined underwriting.</p></div>
+        <div class="value-card"><div class="value-num">02</div><h3>Partnership</h3><p>We build enduring relationships with management teams and investors alike.</p></div>
+        <div class="value-card"><div class="value-num">03</div><h3>Integrity</h3><p>Transparency and ethical stewardship define every interaction.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="strategies-section">
+  <div class="container">
+    <p class="section-eyebrow center">What We Do</p>
+    <h2 class="center">Our Investment Strategies</h2>
+    <div class="strategy-grid">
+      <a href="/what-we-do/private-equity/" class="strategy-card">
+        <div class="strategy-icon">◼</div>
+        <h3>Private Equity</h3>
+        <p>Control and minority investments in middle-market companies with strong growth potential.</p>
+      </a>
+      <a href="/what-we-do/private-credit/" class="strategy-card">
+        <div class="strategy-icon">◼</div>
+        <h3>Private Credit</h3>
+        <p>Direct lending, mezzanine and special situations across the credit spectrum.</p>
+      </a>
+      <a href="/what-we-do/real-estate/" class="strategy-card">
+        <div class="strategy-icon">◼</div>
+        <h3>Real Estate</h3>
+        <p>Value-add and opportunistic real estate investments across key geographies.</p>
+      </a>
+      <a href="/what-we-do/fixed-income-fx/" class="strategy-card">
+        <div class="strategy-icon">◼</div>
+        <h3>Fixed Income & FX</h3>
+        <p>Systematic and discretionary strategies across global fixed income markets.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="contact-band">
+  <div class="container">
+    <h2>Institutional Investors &amp; Allocators</h2>
+    <p>Explore investment opportunities with {{ FIRM_NAME }}. Our investor relations team is ready to discuss how our strategies align with your objectives.</p>
+    <a href="/contact/" class="btn-primary">Contact Investor Relations</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "portal_base.html" %}
+{% block title %}{{ investor.full_name }} – {{ FIRM_NAME }}{% endblock %}
+{% block logout_url %}{% url 'worker_logout' %}{% endblock %}
+{% block sidebar_nav %}
+<a href="{% url 'worker_dashboard' %}" class="nav-link">Dashboard</a>
+<a href="{% url 'worker_investors' %}" class="nav-link active">Investors</a>
+{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>{{ investor.full_name }}</h1>
+  <div>
+    <a href="{% url 'worker_investor_edit' investor.investor_id %}" class="btn-outline">Edit</a>
+    <a href="{% url 'worker_investor_portfolio' investor.investor_id %}" class="btn-primary ml-2">Portfolio</a>
+    <a href="{% url 'worker_investor_delete' investor.investor_id %}" class="btn-danger ml-2">Delete</a>
+  </div>
+</div>
+<div class="card">
+  <div class="detail-grid">
+    <div><span>Email</span><strong>{{ investor.email }}</strong></div>
+    <div><span>Phone</span><strong>{{ investor.phone|default:"—" }}</strong></div>
+    <div><span>Joined</span><strong>{{ investor.joined_date|slice:":10" }}</strong></div>
+    <div><span>Status</span><strong class="badge badge-{{ investor.status }}">{{ investor.status|title }}</strong></div>
+    <div><span>AUM</span><strong>${{ investor.aum|default:"0" }}</strong></div>
+    <div><span>Net P&L</span><strong>${{ investor.pnl_net|default:"0" }}</strong></div>
+    <div><span>Cumulative P&L</span><strong>${{ investor.pnl_cumulative|default:"0" }}</strong></div>
+    <div><span>Investment Term</span><strong>{{ investor.investment_term|default:"—" }}</strong></div>
+  </div>
+</div>
+{% if portfolio %}
+<div class="card mt-4">
+  <h2>Portfolio</h2>
+  <div class="kpi-grid">
+    <div class="kpi-card"><p class="kpi-label">Total AUM</p><p class="kpi-val">${{ portfolio.total_aum }}</p></div>
+    <div class="kpi-card"><p class="kpi-label">Net P&L</p><p class="kpi-val">${{ portfolio.pnl_net }}</p></div>
+    <div class="kpi-card"><p class="kpi-label">Cumulative P&L</p><p class="kpi-val">${{ portfolio.pnl_cumulative }}</p></div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

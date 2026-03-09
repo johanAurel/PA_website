@@ -1,0 +1,72 @@
+{% extends "portal_base.html" %}
+{% block title %}Dashboard – {{ FIRM_NAME }}{% endblock %}
+{% block logout_url %}{% url 'investor_logout' %}{% endblock %}
+{% block header_user %}{{ investor.full_name }}{% endblock %}
+{% block sidebar_nav %}
+<a href="{% url 'investor_dashboard' %}" class="nav-link active">Dashboard</a>
+<a href="{% url 'investor_portfolio' %}" class="nav-link">Portfolio</a>
+<a href="{% url 'investor_documents' %}" class="nav-link">Documents</a>
+<a href="{% url 'investor_research' %}" class="nav-link">Research</a>
+<a href="{% url 'investor_profile' %}" class="nav-link">Profile</a>
+{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Welcome, {{ investor.full_name }}</h1>
+  <p class="page-sub">Your investment overview as of today.</p>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <p class="kpi-label">Total AUM</p>
+    <p class="kpi-val">${{ investor.aum|default:"0" }}</p>
+  </div>
+  <div class="kpi-card">
+    <p class="kpi-label">Net P&L</p>
+    <p class="kpi-val {% if investor.pnl_net|default:0 >= 0 %}positive{% else %}negative{% endif %}">${{ investor.pnl_net|default:"0" }}</p>
+  </div>
+  <div class="kpi-card">
+    <p class="kpi-label">Cumulative P&L</p>
+    <p class="kpi-val {% if investor.pnl_cumulative|default:0 >= 0 %}positive{% else %}negative{% endif %}">${{ investor.pnl_cumulative|default:"0" }}</p>
+  </div>
+  <div class="kpi-card">
+    <p class="kpi-label">Investment Term</p>
+    <p class="kpi-val">{{ investor.investment_term|default:"—" }}</p>
+  </div>
+</div>
+
+{% if portfolio %}
+<div class="card mt-4">
+  <h2>Portfolio Positions</h2>
+  {% if portfolio.positions %}
+  <table class="data-table">
+    <thead><tr><th>Asset</th><th>Currency</th><th>Amount</th><th>Value (USD)</th></tr></thead>
+    <tbody>
+      {% for pos in portfolio.positions %}
+      <tr>
+        <td>{{ pos.asset }}</td>
+        <td>{{ pos.currency }}</td>
+        <td>{{ pos.amount }}</td>
+        <td>${{ pos.value }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No positions recorded yet.</p>
+  {% endif %}
+</div>
+{% endif %}
+
+<div class="card mt-4">
+  <h2>Account Details</h2>
+  <div class="detail-grid">
+    <div><span>Member Since</span><strong>{{ investor.joined_date|slice:":10" }}</strong></div>
+    <div><span>Email</span><strong>{{ investor.email }}</strong></div>
+    <div><span>Status</span><strong class="badge badge-{{ investor.status }}">{{ investor.status|title }}</strong></div>
+  </div>
+  <div class="mt-2">
+    <a href="{% url 'investor_profile' %}" class="btn-outline btn-sm">Edit Profile</a>
+    <a href="{% url 'investor_change_password' %}" class="btn-outline btn-sm ml-2">Change Password</a>
+  </div>
+</div>
+{% endblock %}

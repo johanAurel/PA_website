@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Who We Are – {{ FIRM_NAME }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="section-eyebrow">About</p>
+    <h1>Who We Are</h1>
+    <p class="page-hero-sub">A team of investors, researchers and operators building the next generation of alternative asset management.</p>
+  </div>
+</section>
+<section class="content-section">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <h2>A Force for Transformation</h2>
+        <p>{{ FIRM_NAME }} is a next-generation alternative investment manager deploying disciplined capital across private equity, private credit, real estate and fixed income. We operate with institutional rigour and the agility of a specialist boutique.</p>
+        <p style="margin-top:1rem;">Our team combines deep domain expertise with proprietary analytical frameworks to identify, underwrite and create value in complex situations that others cannot.</p>
+      </div>
+      <div class="nav-sub-links">
+        <a href="/who-we-are/our-culture/" class="sub-nav-card"><h4>Our Culture →</h4><p>What drives us every day</p></a>
+        <a href="/who-we-are/leadership/" class="sub-nav-card"><h4>Leadership →</h4><p>The team behind the firm</p></a>
+        <a href="/who-we-are/civic-priorities/" class="sub-nav-card"><h4>Civic Priorities →</h4><p>Our community commitments</p></a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="alt-section">
+  <div class="container">
+    <p class="section-eyebrow center">Our Pillars</p>
+    <h2 class="center">What We Stand For</h2>
+    <div class="three-col" style="margin-top:3rem;">
+      <div class="pillar"><h3>Capital Deployment</h3><p>We allocate with conviction, backing management teams and assets with genuine competitive advantage across all market conditions.</p></div>
+      <div class="pillar"><h3>Risk Management</h3><p>Proprietary underwriting frameworks and continuous portfolio monitoring ensure our investors' capital is protected at every stage.</p></div>
+      <div class="pillar"><h3>Value Creation</h3><p>Beyond financial engineering, we work directly with portfolio companies to unlock operational improvements and strategic growth.</p></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

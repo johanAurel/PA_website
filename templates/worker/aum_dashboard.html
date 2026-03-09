@@ -1,0 +1,59 @@
+{% extends "portal_base.html" %}
+{% block title %}AUM Dashboard – {{ FIRM_NAME }}{% endblock %}
+{% block logout_url %}{% url 'worker_logout' %}{% endblock %}
+{% block sidebar_nav %}
+<a href="{% url 'worker_dashboard' %}" class="nav-link">Dashboard</a>
+<a href="{% url 'worker_investors' %}" class="nav-link">Investors</a>
+<a href="{% url 'worker_aum' %}" class="nav-link active">AUM</a>
+{% endblock %}
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+{% endblock %}
+{% block content %}
+<div class="page-header"><h1>AUM Dashboard</h1></div>
+<div class="kpi-grid">
+  <div class="kpi-card"><p class="kpi-label">Total AUM</p><p class="kpi-val">${{ total_aum|floatformat:0 }}</p></div>
+  <div class="kpi-card"><p class="kpi-label">Total Cumulative P&L</p><p class="kpi-val">${{ total_pnl|floatformat:0 }}</p></div>
+  <div class="kpi-card"><p class="kpi-label">Active Investors</p><p class="kpi-val">{{ active_count }}</p></div>
+</div>
+<div class="charts-grid mt-4">
+  <div class="card"><h2>AUM by Investor</h2><canvas id="aumChart" height="250"></canvas></div>
+  <div class="card"><h2>Distribution</h2><canvas id="pieChart" height="250"></canvas></div>
+</div>
+<div class="card mt-4">
+  <h2>Investor Summary</h2>
+  <table class="data-table">
+    <thead><tr><th>Investor</th><th>AUM</th><th>Net P&L</th><th>Cumulative P&L</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for inv in investors %}
+      <tr>
+        <td>{{ inv.full_name }}</td>
+        <td>${{ inv.aum|default:"0" }}</td>
+        <td>${{ inv.pnl_net|default:"0" }}</td>
+        <td>${{ inv.pnl_cumulative|default:"0" }}</td>
+        <td><span class="badge badge-{{ inv.status }}">{{ inv.status|title }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+const data = {{ aum_data|safe }};
+const labels = data.map(d=>d.name);
+const aums   = data.map(d=>d.aum);
+const colors = ['#1a2744','#c9a84c','#2d4a8a','#8a6a20','#3d5fa0','#a07830','#0d1b3e','#d4b86e'];
+
+new Chart(document.getElementById('aumChart'), {
+  type:'bar',
+  data:{labels,datasets:[{label:'AUM',data:aums,backgroundColor:colors}]},
+  options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>'$'+v.toLocaleString()}}}}
+});
+new Chart(document.getElementById('pieChart'), {
+  type:'doughnut',
+  data:{labels,datasets:[{data:aums,backgroundColor:colors}]},
+  options:{responsive:true}
+});
+</script>
+{% endblock %}

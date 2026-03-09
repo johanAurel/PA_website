@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}{{ FIRM_NAME }}{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/main.css' %}">
+{% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+{% block full_page %}
+<nav class="nav" id="nav">
+  <a href="/" class="nav-logo">{{ FIRM_NAME }}</a>
+  <div class="nav-links">
+    <div class="nav-item dropdown">
+      <a href="/who-we-are/">Who We Are</a>
+      <div class="dropdown-menu">
+        <a href="/who-we-are/">Overview</a>
+        <a href="/who-we-are/our-culture/">Our Culture</a>
+        <a href="/who-we-are/leadership/">Leadership</a>
+        <a href="/who-we-are/civic-priorities/">Civic Priorities</a>
+      </div>
+    </div>
+    <div class="nav-item dropdown">
+      <a href="/what-we-do/">What We Do</a>
+      <div class="dropdown-menu">
+        <a href="/what-we-do/">Overview</a>
+        <a href="/what-we-do/private-equity/">Private Equity</a>
+        <a href="/what-we-do/private-credit/">Private Credit</a>
+        <a href="/what-we-do/real-estate/">Real Estate</a>
+        <a href="/what-we-do/fixed-income-fx/">Fixed Income & FX</a>
+      </div>
+    </div>
+    <a href="/research/">Research</a>
+    <a href="/careers/">Careers</a>
+    <a href="/contact/">Contact</a>
+    <a href="/sign-in/" class="btn-nav-signin">Sign In</a>
+  </div>
+  <button class="nav-burger" id="navBurger">&#9776;</button>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <a href="/who-we-are/">Who We Are</a>
+  <a href="/what-we-do/">What We Do</a>
+  <a href="/research/">Research</a>
+  <a href="/careers/">Careers</a>
+  <a href="/contact/">Contact</a>
+  <a href="/sign-in/">Sign In</a>
+</div>
+
+<main>{% block content %}{% endblock %}</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">{{ FIRM_NAME }}</span>
+      <p>{{ FIRM_TAGLINE }}</p>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <h4>Company</h4>
+        <a href="/who-we-are/">Who We Are</a>
+        <a href="/who-we-are/leadership/">Leadership</a>
+        <a href="/careers/">Careers</a>
+      </div>
+      <div>
+        <h4>Strategies</h4>
+        <a href="/what-we-do/private-equity/">Private Equity</a>
+        <a href="/what-we-do/private-credit/">Private Credit</a>
+        <a href="/what-we-do/real-estate/">Real Estate</a>
+        <a href="/what-we-do/fixed-income-fx/">Fixed Income & FX</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>{{ FIRM_ADDRESS }}</p>
+        <p><a href="mailto:{{ FIRM_EMAIL }}">{{ FIRM_EMAIL }}</a></p>
+        <p>{{ FIRM_PHONE }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Use</a>
+      <a href="/notices/">Notices</a>
+      <a href="/disclosures/">Disclosures</a>
+    </div>
+    <p>&copy; {% now "Y" %} {{ FIRM_NAME }}. All rights reserved.</p>
+  </div>
+</footer>
+{% endblock %}
+<script src="{% static 'js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>
